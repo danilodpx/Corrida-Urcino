@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programa 5km Polarizado — 8 Semanas</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Lato:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:       #f5f2eb;
+    --surface:  #ffffff;
+    --border:   #ddd8cc;
+    --border2:  #c8c2b4;
+    --ink:      #1a1814;
+    --muted:    #8a8070;
+    --z1:       #2d6a4f;
+    --z1-light: #d8f3dc;
+    --z3:       #c1440e;
+    --z3-light: #fde8df;
+    --sprint:   #7b2d8b;
+    --sprint-light: #f0daf5;
+    --force:    #1a5276;
+    --force-light: #d6eaf8;
+    --walk:     #6d4c41;
+    --walk-light: #efebe9;
+    --accent:   #c1440e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  /* HEADER */
+  .hero {
+    background: var(--ink);
+    color: #f5f2eb;
+    padding: 52px 40px 44px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '5K';
+    position: absolute;
+    right: -20px;
+    top: -30px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 220px;
+    color: rgba(255,255,255,0.04);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: #c1440e;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 6vw, 62px);
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 18px;
+    color: #f5f2eb;
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    color: #b0aa9e;
+    max-width: 520px;
+    font-weight: 300;
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 4px 10px;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #d0ccc4;
+    letter-spacing: 0.08em;
+  }
+
+  /* CONTAINER */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 20px 0;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 40px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+  }
+
+  .legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  /* PACE REFERENCE */
+  .pace-ref {
+    background: var(--ink);
+    color: #f5f2eb;
+    padding: 28px 32px;
+    margin: 32px 0 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 24px;
+  }
+
+  .pace-card h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .pace-value {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .pace-desc {
+    font-size: 11.5px;
+    color: #9a948a;
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  /* PHASE HEADER */
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 0;
+    border-top: 3px solid var(--ink);
+    margin-bottom: 24px;
+    margin-top: 48px;
+  }
+
+  .phase-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 42px;
+    line-height: 1;
+    color: var(--border2);
+  }
+
+  .phase-info h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+
+  .phase-info p {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.04em;
+  }
+
+  /* WEEK BLOCK */
+  .week-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+
+  .week-header {
+    background: var(--ink);
+    color: #f5f2eb;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .week-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+  }
+
+  .week-vol {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: #9a948a;
+    letter-spacing: 0.08em;
+  }
+
+  /* DAY ROWS */
+  .day-row {
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 90px 1fr;
+  }
+
+  .day-row:last-child { border-bottom: none; }
+
+  .day-label {
+    padding: 14px 16px;
+    border-right: 1px solid var(--border);
+    background: #faf8f4;
+  }
+
+  .day-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--ink);
+  }
+
+  .day-type-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .day-content {
+    padding: 12px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  /* SESSION ITEM */
+  .s-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .s-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    padding: 2px 7px;
+    border-radius: 2px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  .tag-walk   { background: var(--walk-light);   color: var(--walk);   }
+  .tag-z1     { background: var(--z1-light);     color: var(--z1);     }
+  .tag-z3     { background: var(--z3-light);     color: var(--z3);     }
+  .tag-sprint { background: var(--sprint-light); color: var(--sprint); }
+  .tag-force  { background: var(--force-light);  color: var(--force);  }
+  .tag-rest   { background: #f0f0f0;             color: #888;          }
+
+  .s-text { color: var(--ink); }
+  .s-pace {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 12px;
+    color: var(--accent);
+  }
+
+  /* STRENGTH SECTION */
+  .strength-section {
+    margin: 32px 0;
+    border: 1px solid var(--border);
+  }
+
+  .strength-header {
+    background: var(--force);
+    color: white;
+    padding: 10px 20px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .strength-header span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    opacity: 0.7;
+  }
+
+  .strength-body {
+    padding: 18px 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 32px;
+  }
+
+  @media(max-width:580px){ .strength-body { grid-template-columns: 1fr; } }
+
+  .strength-group h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--force);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .strength-group ul {
+    list-style: none;
+  }
+
+  .strength-group li {
+    font-size: 12.5px;
+    padding: 4px 0;
+    border-bottom: 1px dotted var(--border);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .strength-group li:last-child { border-bottom: none; }
+
+  .ex-name { color: var(--ink); }
+  .ex-load {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--force);
+    white-space: nowrap;
+  }
+
+  /* NOTES BOX */
+  .note-box {
+    border-left: 3px solid var(--z3);
+    background: var(--z3-light);
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 13px;
+  }
+
+  .note-box.green {
+    border-color: var(--z1);
+    background: var(--z1-light);
+  }
+
+  .note-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    color: var(--z3);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    font-weight: 700;
+  }
+
+  .note-box.green .note-label { color: var(--z1); }
+
+  .note-box p { margin: 0; color: var(--ink); font-size: 13px; }
+
+  /* WEEK SUMMARY BAR */
+  .week-summary {
+    padding: 10px 20px;
+    background: #faf8f4;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  .week-summary span { color: var(--ink); font-weight: 700; }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-top: 32px;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* DELOAD TAG */
+  .deload-badge {
+    background: #fff3cd;
+    border: 1px solid #ffc107;
+    color: #856404;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    padding: 2px 8px;
+    letter-spacing: 0.08em;
+  }
+
+  .test-badge {
+    background: #d4edda;
+    border: 1px solid #28a745;
+    color: #155724;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    padding: 2px 8px;
+    letter-spacing: 0.08em;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 2px solid var(--ink);
+    padding: 28px 0 0;
+    margin-top: 48px;
+  }
+
+  footer p {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--muted);
+    margin-bottom: 6px;
+    line-height: 1.7;
+  }
+
+  .polar-bar {
+    display: flex;
+    height: 28px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin: 8px 0 4px;
+  }
+
+  .pb-z1 { background: var(--z1); display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono',monospace; font-size:10px; color:white; font-weight:700; }
+  .pb-z2 { background: #aaa; display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono',monospace; font-size:10px; color:white; }
+  .pb-z3 { background: var(--z3); display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono',monospace; font-size:10px; color:white; font-weight:700; }
+
+  @media(max-width:600px){
+    .hero { padding: 36px 20px 32px; }
+    .container { padding: 0 16px 60px; }
+    .pace-ref { padding: 20px; }
+    .day-row { grid-template-columns: 72px 1fr; }
+    .day-label { padding: 12px 10px; }
+  }
+
+  h1, h2, h3, h4 { font-weight: inherit; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Programa de Treinamento 5KM· Abordagem Polarizada</div>
+  <h1>8 SEMANAS<br>Urcino</h1>
+  <p class="hero-sub">Programa completo integrando corrida polarizada, treinamento de força, sprints e caminhada ativa. Pace atual entre 4:30–5:30/km com objetivo de melhora de desempenho.</p>
+  <div class="pill-row">
+    <span class="pill">3 corridas / semana</span>
+    <span class="pill">2 sessões de força / semana</span>
+    <span class="pill">~80% Z1 · ~20% Z3</span>
+    <span class="pill">Caminhada antes e após cada corrida</span>
+    <span class="pill">Sprints a partir da S4</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:var(--walk)"></div>CAMINHADA</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--z1)"></div>ZONA 1 — FÁCIL (Z1)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--z3)"></div>ZONA 3 — HIIT (Z3)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--sprint)"></div>SPRINT</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--force)"></div>FORÇA</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#ccc"></div>DESCANSO</div>
+  </div>
+
+  <!-- PACE REFERENCE -->
+  <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:16px;margin-bottom:12px;text-transform:uppercase;letter-spacing:0.06em;">Referência de Paces — Alailson Urcino</div>
+  <div class="pace-ref">
+    <div class="pace-card">
+      <h4 style="color:#7acc8a">Z1 — Fácil</h4>
+      <div class="pace-value" style="color:#7acc8a">6:15–6:30</div>
+      <div class="pace-desc">min/km · Base aeróbia. Consegue conversar normalmente. Nunca ultrapasse este ritmo nos treinos leves.</div>
+    </div>
+    <div class="pace-card">
+      <h4 style="color:#e8896a">Z3 — Intervalos</h4>
+      <div class="pace-value" style="color:#e8896a">4:15–4:30</div>
+      <div class="pace-desc">min/km · Intensidade próxima ao vVO₂máx. Difícil de manter. Usado nos blocos de HIIT.</div>
+    </div>
+    <div class="pace-card">
+      <h4 style="color:#c48fd4">Sprint Curto</h4>
+      <div class="pace-value" style="color:#c48fd4">3:20–3:45</div>
+      <div class="pace-desc">min/km · Esforço máximo em 100–200m. Neuromuscular e de potência. Recuperação completa entre repetições.</div>
+    </div>
+    <div class="pace-card">
+      <h4 style="color:#a89880">Caminhada</h4>
+      <div class="pace-value" style="color:#a89880">9:30–10:00</div>
+      <div class="pace-desc">min/km · Aquecimento e resfriamento: 1km antes e 1km após cada corrida. Caminhada ativa nos dias de intervalo: 5km.</div>
+    </div>
+  </div>
+
+  <div class="note-box green">
+    <div class="note-label">Distribuição Polarizada — Modelo 80/20</div>
+    <p>Aproximadamente <strong>80% do tempo de corrida em Z1 (fácil)</strong> e <strong>20% em Z3 (intenso)</strong>. A zona 2 (moderada) é deliberadamente evitada. Treinos leves devem ser verdadeiramente leves — não há "meio-termo". Esta é a regra número 1 do modelo polarizado.</p>
+  </div>
+
+  <div class="polar-bar">
+    <div class="pb-z1" style="width:80%">Z1 — 80%</div>
+    <div class="pb-z2" style="width:2%"></div>
+    <div class="pb-z3" style="width:18%">Z3 — 18%</div>
+  </div>
+  <p style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);margin-bottom:32px;">▲ Distribuição-alvo de intensidade por tempo de corrida acumulado</p>
+
+
+  <!-- ===== PHASE 1 ===== -->
+  <div class="phase-header">
+    <div class="phase-num">01</div>
+    <div class="phase-info">
+      <h2>FASE BASE AERÓBIA</h2>
+      <p>SEMANAS 1–2 · Fundação Z1 + Strides + Introdução à Força</p>
+    </div>
+  </div>
+
+  <p style="margin-bottom:20px;font-size:13.5px;color:var(--muted);">Objetivo: construir a base aeróbia, adaptar o sistema músculo-esquelético ao volume de corrida e introduzir o treinamento de força. Os strides ao final das sessões leves ativam o sistema neuromuscular sem acumular fadiga significativa.</p>
+
+  <!-- WEEK 1 -->
+  <div class="week-block">
+    <div class="week-header">
+      <span class="week-title">SEMANA 1</span>
+      <span class="week-vol">~18km corrida · Força 2× · Caminhada ativa 2×5km</span>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">SEG</div><div class="day-type-tag">CORRIDA</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km aquecimento <span class="s-pace">@ 9:30–10:00</span></span></div>
+        <div class="s-item"><span class="s-tag tag-z1">Z1</span><span class="s-text">6km contínuo fácil <span class="s-pace">@ 6:30/km</span></span></div>
+        <div class="s-item"><span class="s-tag tag-sprint">STRIDES</span><span class="s-text">4 × 100m acelerando progressivamente até <span class="s-pace">@ 3:45/km</span> — rec: 60s caminhando entre cada</span></div>
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km resfriamento <span class="s-pace">@ 9:30–10:00</span></span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">TER</div><div class="day-type-tag">FORÇA</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-force">FORÇA</span><span class="s-text">Sessão Fase 1 (ver tabela abaixo) + <strong>Caminhada ativa 5km</strong> <span class="s-pace">@ 9:30–10:00</span></span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">QUA</div><div class="day-type-tag">CORRIDA</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km aquecimento <span class="s-pace">@ 9:30–10:00</span></span></div>
+        <div class="s-item"><span class="s-tag tag-z1">Z1</span><span class="s-text">6km contínuo fácil <span class="s-pace">@ 6:30/km</span> — ritmo completamente constante</span></div>
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km resfriamento <span class="s-pace">@ 9:30–10:00</span></span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">QUI</div><div class="day-type-tag">ATIVO</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">Caminhada ativa 5km <span class="s-pace">@ 9:00–10:00</span> — recuperação. Mobilidade articular opcional (10–15min)</span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">SEX</div><div class="day-type-tag">CORRIDA</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km aquecimento <span class="s-pace">@ 9:30–10:00</span></span></div>
+        <div class="s-item"><span class="s-tag tag-z1">Z1</span><span class="s-text">6km contínuo fácil <span class="s-pace">@ 6:30/km</span></span></div>
+        <div class="s-item"><span class="s-tag tag-sprint">STRIDES</span><span class="s-text">4 × 100m progressivos até <span class="s-pace">@ 3:45/km</span> — rec: 60s caminhando</span></div>
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km resfriamento <span class="s-pace">@ 9:30–10:00</span></span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">SÁB</div><div class="day-type-tag">FORÇA</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-force">FORÇA</span><span class="s-text">Sessão Fase 1 (repetição) + <strong>Caminhada 5km</strong> <span class="s-pace">@ 9:30–10:00</span></span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">DOM</div><div class="day-type-tag">DESCANSO</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-rest">REST</span><span class="s-text">Descanso completo ou caminhada espontânea leve (&lt;30min). Sem corrida.</span></div>
+      </div>
+    </div>
+
+    <div class="week-summary">
+      CORRIDA: <span>18km</span> · Z1: <span>~85%</span> · Z3/Sprint: <span>~15%</span> · CAMINHADA TOTAL: <span>~12km</span>
+    </div>
+  </div>
+
+  <!-- WEEK 2 -->
+  <div class="week-block">
+    <div class="week-header">
+      <span class="week-title">SEMANA 2 — Introdução ao HIIT</span>
+      <span class="week-vol">~19km corrida · Força 2×</span>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">SEG</div><div class="day-type-tag">CORRIDA</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km aquecimento <span class="s-pace">@ 9:30–10:00</span></span></div>
+        <div class="s-item"><span class="s-tag tag-z1">Z1</span><span class="s-text">6km contínuo <span class="s-pace">@ 6:30/km</span></span></div>
+        <div class="s-item"><span class="s-tag tag-sprint">STRIDES</span><span class="s-text">6 × 100m <span class="s-pace">@ 3:45/km</span> — rec: 60s entre cada</span></div>
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km resfriamento</span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">TER</div><div class="day-type-tag">FORÇA</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-force">FORÇA</span><span class="s-text">Sessão Fase 1 + Caminhada 5km</span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">QUA</div><div class="day-type-tag">HIIT</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km aquecimento <span class="s-pace">@ 9:30–10:00</span></span></div>
+        <div class="s-item"><span class="s-tag tag-z1">Z1</span><span class="s-text">2km aquecimento de corrida <span class="s-pace">@ 6:30/km</span></span></div>
+        <div class="s-item"><span class="s-tag tag-z3">HIIT</span><span class="s-text">4 × 400m <span class="s-pace">@ 4:30/km</span> — recuperação: 90s trotando @ 7:00+ entre cada</span></div>
+        <div class="s-item"><span class="s-tag tag-z1">Z1</span><span class="s-text">2km desaquecimento <span class="s-pace">@ 6:30/km</span></span></div>
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km resfriamento</span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">QUI</div><div class="day-type-tag">ATIVO</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">Caminhada ativa 5km</span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">SEX</div><div class="day-type-tag">CORRIDA</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km aquecimento</span></div>
+        <div class="s-item"><span class="s-tag tag-z1">Z1</span><span class="s-text">7km contínuo leve <span class="s-pace">@ 6:30/km</span> — o treino mais longo até agora</span></div>
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km resfriamento</span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">SÁB</div><div class="day-type-tag">FORÇA</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-force">FORÇA</span><span class="s-text">Sessão Fase 1 + Caminhada 5km</span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">DOM</div><div class="day-type-tag">DESCANSO</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-rest">REST</span><span class="s-text">Descanso completo</span></div>
+      </div>
+    </div>
+
+    <div class="week-summary">
+      CORRIDA: <span>~19km</span> · Z1: <span>~82%</span> · Z3: <span>~18%</span> · CAMINHADA TOTAL: <span>~14km</span>
+    </div>
+  </div>
+
+  <!-- STRENGTH PHASE 1 -->
+  <!--
+  <div class="strength-section">
+    <div class="strength-header">
+      FORÇA — FASE 1: FUNDAÇÃO <span>SEMANAS 1–2 · 2×/semana · 40–50 min</span>
+    </div>
+    <div class="strength-body">
+      <div class="strength-group">
+        <h4>Bloco A — Membros Inferiores</h4>
+        <ul>
+          <li><span class="ex-name">Agachamento livre (corporal)</span><span class="ex-load">3×15 reps</span></li>
+          <li><span class="ex-name">Avanço alternado</span><span class="ex-load">3×12/lado</span></li>
+          <li><span class="ex-name">Elevação de calcanhar lenta</span><span class="ex-load">3×20 reps</span></li>
+          <li><span class="ex-name">Ponte glútea</span><span class="ex-load">3×15 reps</span></li>
+        </ul>
+      </div>
+      <div class="strength-group">
+        <h4>Bloco B — Core e Estabilidade</h4>
+        <ul>
+          <li><span class="ex-name">Prancha frontal isométrica</span><span class="ex-load">3×30s</span></li>
+          <li><span class="ex-name">Superman (extensão lombar)</span><span class="ex-load">3×12 reps</span></li>
+          <li><span class="ex-name">Dead bug</span><span class="ex-load">3×8/lado</span></li>
+          <li><span class="ex-name">Abdominal hollowing em pé</span><span class="ex-load">3×10 reps</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  -->
+
+
+  <!-- ===== PHASE 2 ===== -->
+  <div class="phase-header">
+    <div class="phase-num">02</div>
+    <div class="phase-info">
+      <h2>FASE DE CONSTRUÇÃO</h2>
+      <p>SEMANAS 3–5 · HIIT progressivo + Sprints + Força com carga</p>
+    </div>
+  </div>
+
+  <p style="margin-bottom:20px;font-size:13.5px;color:var(--muted);">Objetivo: aumentar o volume e a intensidade do Z3, introduzir o sprint dedicado como sessão específica, e progredir a carga no treinamento de força com pliometria. A maioria das adaptações de desempenho ocorre nesta fase.</p>
+
+  <!-- WEEK 3 -->
+  <div class="week-block">
+    <div class="week-header">
+      <span class="week-title">SEMANA 3 — Build HIIT</span>
+      <span class="week-vol">~21km corrida · Força 2× com carga</span>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">SEG</div><div class="day-type-tag">CORRIDA</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km aquecimento</span></div>
+        <div class="s-item"><span class="s-tag tag-z1">Z1</span><span class="s-text">7km contínuo <span class="s-pace">@ 6:30/km</span></span></div>
+        <div class="s-item"><span class="s-tag tag-sprint">STRIDES</span><span class="s-text">6 × 100m <span class="s-pace">@ 3:40/km</span> — rec: 60s entre cada</span></div>
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km resfriamento</span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">TER</div><div class="day-type-tag">FORÇA</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-force">FORÇA</span><span class="s-text">Sessão Fase 2 (com carga) + Caminhada 5km</span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">QUA</div><div class="day-type-tag">HIIT</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km aquecimento</span></div>
+        <div class="s-item"><span class="s-tag tag-z1">Z1</span><span class="s-text">1,5km aquecimento corrida <span class="s-pace">@ 6:30/km</span></span></div>
+        <div class="s-item"><span class="s-tag tag-z3">HIIT</span><span class="s-text">5 × 400m <span class="s-pace">@ 4:20/km</span> — rec: 2min caminhando entre cada</span></div>
+        <div class="s-item"><span class="s-tag tag-z1">Z1</span><span class="s-text">1,5km desaquecimento <span class="s-pace">@ 6:30/km</span></span></div>
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km resfriamento</span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">QUI</div><div class="day-type-tag">ATIVO</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">Caminhada ativa 5km</span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">SEX</div><div class="day-type-tag">CORRIDA</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km aquecimento</span></div>
+        <div class="s-item"><span class="s-tag tag-z1">Z1</span><span class="s-text">7km contínuo <span class="s-pace">@ 6:15/km</span> — ligeiramente mais rápido que nas semanas anteriores</span></div>
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km resfriamento</span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">SÁB</div><div class="day-type-tag">FORÇA</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-force">FORÇA</span><span class="s-text">Sessão Fase 2 + Caminhada 5km</span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">DOM</div><div class="day-type-tag">DESCANSO</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-rest">REST</span><span class="s-text">Descanso completo</span></div>
+      </div>
+    </div>
+
+    <div class="week-summary">
+      CORRIDA: <span>~21km</span> · Z1: <span>~82%</span> · Z3: <span>~18%</span>
+    </div>
+  </div>
+
+  <!-- WEEK 4 -->
+  <div class="week-block">
+    <div class="week-header">
+      <span class="week-title">SEMANA 4 — Introdução dos Sprints Dedicados</span>
+      <span class="week-vol">~22km corrida · Sprint sessão específica</span>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">SEG</div><div class="day-type-tag">CORRIDA</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km aquecimento</span></div>
+        <div class="s-item"><span class="s-tag tag-z1">Z1</span><span class="s-text">8km contínuo <span class="s-pace">@ 6:15/km</span></span></div>
+        <div class="s-item"><span class="s-tag tag-sprint">STRIDES</span><span class="s-text">6 × 100m <span class="s-pace">@ 3:40/km</span> — rec: 60s caminhando</span></div>
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km resfriamento</span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">TER</div><div class="day-type-tag">FORÇA</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-force">FORÇA</span><span class="s-text">Sessão Fase 2 + Caminhada 5km</span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">QUA</div><div class="day-type-tag">HIIT</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km aquecimento</span></div>
+        <div class="s-item"><span class="s-tag tag-z1">Z1</span><span class="s-text">1km aquecimento corrida <span class="s-pace">@ 6:30/km</span></span></div>
+        <div class="s-item"><span class="s-tag tag-z3">HIIT</span><span class="s-text">6 × 400m <span class="s-pace">@ 4:20/km</span> — rec: 2min caminhando</span></div>
+        <div class="s-item"><span class="s-tag tag-z1">Z1</span><span class="s-text">1km desaquecimento <span class="s-pace">@ 6:30/km</span></span></div>
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km resfriamento</span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">QUI</div><div class="day-type-tag">ATIVO</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">Caminhada ativa 5km</span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">SEX</div><div class="day-type-tag">SPRINT</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km aquecimento</span></div>
+        <div class="s-item"><span class="s-tag tag-z1">Z1</span><span class="s-text">2km aquecimento corrida <span class="s-pace">@ 6:30/km</span></span></div>
+        <div class="s-item"><span class="s-tag tag-sprint">SPRINT</span><span class="s-text">8 × 100m <span class="s-pace">@ 3:30/km</span> — esforço máximo · rec: 60–90s caminhando entre cada</span></div>
+        <div class="s-item"><span class="s-tag tag-z1">Z1</span><span class="s-text">2km desaquecimento <span class="s-pace">@ 6:30/km</span></span></div>
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km resfriamento</span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">SÁB</div><div class="day-type-tag">FORÇA</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-force">FORÇA</span><span class="s-text">Sessão Fase 2 + Caminhada 5km</span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">DOM</div><div class="day-type-tag">DESCANSO</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-rest">REST</span><span class="s-text">Descanso completo</span></div>
+      </div>
+    </div>
+
+    <div class="week-summary">
+      CORRIDA: <span>~22km</span> · Z1: <span>~80%</span> · Z3+Sprint: <span>~20%</span>
+    </div>
+  </div>
+
+  <!-- WEEK 5 -->
+  <div class="week-block">
+    <div class="week-header">
+      <span class="week-title">SEMANA 5 — Intensificação</span>
+      <span class="week-vol">~23km corrida · Intervalos 600m · Sprint progressivo</span>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">SEG</div><div class="day-type-tag">CORRIDA</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km aquecimento</span></div>
+        <div class="s-item"><span class="s-tag tag-z1">Z1</span><span class="s-text">8km contínuo <span class="s-pace">@ 6:15/km</span></span></div>
+        <div class="s-item"><span class="s-tag tag-sprint">STRIDES</span><span class="s-text">6 × 100m <span class="s-pace">@ 3:35/km</span> — rec: 60s</span></div>
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km resfriamento</span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">TER</div><div class="day-type-tag">FORÇA</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-force">FORÇA</span><span class="s-text">Sessão Fase 2 + Caminhada 5km</span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">QUA</div><div class="day-type-tag">HIIT</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km aquecimento</span></div>
+        <div class="s-item"><span class="s-tag tag-z1">Z1</span><span class="s-text">1km aquecimento corrida <span class="s-pace">@ 6:30/km</span></span></div>
+        <div class="s-item"><span class="s-tag tag-z3">HIIT</span><span class="s-text">5 × 600m <span class="s-pace">@ 4:15/km</span> — rec: 2:30min caminhando · intervalo maior pois o esforço é mais longo</span></div>
+        <div class="s-item"><span class="s-tag tag-z1">Z1</span><span class="s-text">1km desaquecimento <span class="s-pace">@ 6:30/km</span></span></div>
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km resfriamento</span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">QUI</div><div class="day-type-tag">ATIVO</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">Caminhada ativa 5km</span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">SEX</div><div class="day-type-tag">SPRINT</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km aquecimento</span></div>
+        <div class="s-item"><span class="s-tag tag-z1">Z1</span><span class="s-text">2km aquecimento corrida <span class="s-pace">@ 6:30/km</span></span></div>
+        <div class="s-item"><span class="s-tag tag-sprint">SPRINT</span><span class="s-text"><strong>Série 1:</strong> 5 × 100m <span class="s-pace">@ 3:30/km</span> — rec: 60s entre cada · descanso 3min</span></div>
+        <div class="s-item"><span class="s-tag tag-sprint">SPRINT</span><span class="s-text"><strong>Série 2:</strong> 5 × 100m <span class="s-pace">@ 3:30/km</span> — rec: 60s entre cada</span></div>
+        <div class="s-item"><span class="s-tag tag-z1">Z1</span><span class="s-text">2km desaquecimento <span class="s-pace">@ 6:30/km</span></span></div>
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km resfriamento</span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">SÁB</div><div class="day-type-tag">FORÇA</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-force">FORÇA</span><span class="s-text">Sessão Fase 2 + Caminhada 5km</span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">DOM</div><div class="day-type-tag">DESCANSO</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-rest">REST</span><span class="s-text">Descanso completo</span></div>
+      </div>
+    </div>
+
+    <div class="week-summary">
+      CORRIDA: <span>~23km</span> · Z1: <span>~80%</span> · Z3+Sprint: <span>~20%</span>
+    </div>
+  </div>
+
+  <!-- STRENGTH PHASE 2 -->
+  <!--
+  <div class="strength-section">
+    <div class="strength-header">
+      FORÇA — FASE 2: FORÇA + PLIOMETRIA <span>SEMANAS 3–5 · 2×/semana · 50–60 min</span>
+    </div>
+    <div class="strength-body">
+      <div class="strength-group">
+        <h4>Bloco A — Força de Alta Carga</h4>
+        <ul>
+          <li><span class="ex-name">Agachamento livre com carga</span><span class="ex-load">3×8 @ 70–75% 1RM</span></li>
+          <li><span class="ex-name">RDL (Levantamento Terra Romeno)</span><span class="ex-load">3×10</span></li>
+          <li><span class="ex-name">Avanço com halteres</span><span class="ex-load">3×10/lado</span></li>
+          <li><span class="ex-name">Elevação de calcanhar unilateral</span><span class="ex-load">3×15/perna</span></li>
+        </ul>
+      </div>
+      <div class="strength-group">
+        <h4>Bloco B — Pliometria</h4>
+        <ul>
+          <li><span class="ex-name">Drop jump (salto em caixote)</span><span class="ex-load">3×8 reps</span></li>
+          <li><span class="ex-name">Bounding (passadas amplas)</span><span class="ex-load">3×20m</span></li>
+          <li><span class="ex-name">Saltos verticais máximos</span><span class="ex-load">3×6 reps</span></li>
+        </ul>
+      </div>
+      <div class="strength-group">
+        <h4>Bloco C — Core</h4>
+        <ul>
+          <li><span class="ex-name">Prancha frontal</span><span class="ex-load">3×40s</span></li>
+          <li><span class="ex-name">Prancha lateral</span><span class="ex-load">3×30s/lado</span></li>
+          <li><span class="ex-name">Rotação de tronco c/ resistência</span><span class="ex-load">3×10/lado</span></li>
+        </ul>
+      </div>
+      <div class="strength-group">
+        <h4>Ordem de Execução</h4>
+        <ul>
+          <li><span class="ex-name">Pliometria PRIMEIRO (antes da fadiga)</span><span class="ex-load">— obrigatório</span></li>
+          <li><span class="ex-name">Depois: Alta carga</span><span class="ex-load">—</span></li>
+          <li><span class="ex-name">Por último: Core</span><span class="ex-load">—</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  -->
+
+
+  <!-- ===== PHASE 3 ===== -->
+  <div class="phase-header">
+    <div class="phase-num">03</div>
+    <div class="phase-info">
+      <h2>FASE DE PICO</h2>
+      <p>SEMANA 6 · Volume máximo + máxima especificidade de Z3</p>
+    </div>
+  </div>
+
+  <!-- WEEK 6 -->
+  <div class="week-block">
+    <div class="week-header">
+      <span class="week-title">SEMANA 6 — Pico de Volume e Intensidade</span>
+      <span class="week-vol">~24km corrida · Intervalos 800m · Sprint em séries</span>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">SEG</div><div class="day-type-tag">CORRIDA</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km aquecimento</span></div>
+        <div class="s-item"><span class="s-tag tag-z1">Z1</span><span class="s-text">8km contínuo <span class="s-pace">@ 6:15/km</span></span></div>
+        <div class="s-item"><span class="s-tag tag-sprint">STRIDES</span><span class="s-text">6 × 100m <span class="s-pace">@ 3:35/km</span> — rec: 60s</span></div>
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km resfriamento</span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">TER</div><div class="day-type-tag">FORÇA</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-force">FORÇA</span><span class="s-text">Sessão Fase 3 (potência) + Caminhada 5km</span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">QUA</div><div class="day-type-tag">HIIT</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km aquecimento</span></div>
+        <div class="s-item"><span class="s-tag tag-z1">Z1</span><span class="s-text">1km aquecimento corrida <span class="s-pace">@ 6:30/km</span></span></div>
+        <div class="s-item"><span class="s-tag tag-z3">HIIT</span><span class="s-text">4 × 800m <span class="s-pace">@ 4:15/km</span> — rec: 3min caminhando · sessão mais exigente do programa</span></div>
+        <div class="s-item"><span class="s-tag tag-z1">Z1</span><span class="s-text">1km desaquecimento <span class="s-pace">@ 6:30/km</span></span></div>
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km resfriamento</span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">QUI</div><div class="day-type-tag">ATIVO</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">Caminhada ativa 5km — recuperação é crítica após a sessão de 800m</span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">SEX</div><div class="day-type-tag">SPRINT</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km aquecimento</span></div>
+        <div class="s-item"><span class="s-tag tag-z1">Z1</span><span class="s-text">1,5km aquecimento corrida <span class="s-pace">@ 6:30/km</span></span></div>
+        <div class="s-item"><span class="s-tag tag-sprint">SPRINT</span><span class="s-text"><strong>Série 1:</strong> 6 × 100m <span class="s-pace">@ 3:20/km</span> — rec: 45s entre cada · descanso 3min</span></div>
+        <div class="s-item"><span class="s-tag tag-sprint">SPRINT</span><span class="s-text"><strong>Série 2:</strong> 6 × 100m <span class="s-pace">@ 3:20/km</span> — rec: 45s entre cada</span></div>
+        <div class="s-item"><span class="s-tag tag-z1">Z1</span><span class="s-text">1,5km desaquecimento <span class="s-pace">@ 6:30/km</span></span></div>
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km resfriamento</span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">SÁB</div><div class="day-type-tag">FORÇA</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-force">FORÇA</span><span class="s-text">Sessão Fase 3 + Caminhada 5km</span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">DOM</div><div class="day-type-tag">DESCANSO</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-rest">REST</span><span class="s-text">Descanso completo — imprescindível após semana de pico</span></div>
+      </div>
+    </div>
+
+    <div class="week-summary">
+      CORRIDA: <span>~24km</span> · Z1: <span>~79%</span> · Z3+Sprint: <span>~21%</span> · PICO DE CARGA
+    </div>
+  </div>
+
+
+  <!-- ===== PHASE 4 ===== -->
+  <div class="phase-header">
+    <div class="phase-num">04</div>
+    <div class="phase-info">
+      <h2>DELOAD + TAPERING</h2>
+      <p>SEMANAS 7–8 · Redução de volume · Manutenção de intensidade · Teste</p>
+    </div>
+  </div>
+
+  <div class="note-box">
+    <div class="note-label">Por que reduzir o volume agora?</div>
+    <p>A supercompensação — a melhora real de desempenho — ocorre durante a recuperação, não durante o treino. As adaptações das semanas 3–6 ainda estão sendo absorvidas pelo organismo. Reduzir o volume em 25–30% enquanto mantém a intensidade permite que o corpo expresse todo o potencial desenvolvido, chegando ao teste 5km em condição ótima.</p>
+  </div>
+
+  <!-- WEEK 7 -->
+  <div class="week-block">
+    <div class="week-header">
+      <span class="week-title">SEMANA 7 — Deload <span style="margin-left:8px" class="deload-badge">↓ VOLUME 30%</span></span>
+      <span class="week-vol">~17km corrida · Intensidade mantida</span>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">SEG</div><div class="day-type-tag">CORRIDA</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km aquecimento</span></div>
+        <div class="s-item"><span class="s-tag tag-z1">Z1</span><span class="s-text">6km contínuo <span class="s-pace">@ 6:30/km</span> — ritmo calmo, sem pressão</span></div>
+        <div class="s-item"><span class="s-tag tag-sprint">STRIDES</span><span class="s-text">4 × 100m <span class="s-pace">@ 3:35/km</span> — rec: 60s · manutenção neuromuscular</span></div>
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km resfriamento</span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">TER</div><div class="day-type-tag">FORÇA</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-force">FORÇA</span><span class="s-text">Sessão Fase 3 — volume reduzido (2 séries em vez de 3) + Caminhada 5km</span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">QUA</div><div class="day-type-tag">HIIT</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km aquecimento</span></div>
+        <div class="s-item"><span class="s-tag tag-z1">Z1</span><span class="s-text">1km aquecimento corrida <span class="s-pace">@ 6:30/km</span></span></div>
+        <div class="s-item"><span class="s-tag tag-z3">HIIT</span><span class="s-text">4 × 400m <span class="s-pace">@ 4:15/km</span> — rec: 2min · intensidade mantida, volume reduzido</span></div>
+        <div class="s-item"><span class="s-tag tag-z1">Z1</span><span class="s-text">1km desaquecimento <span class="s-pace">@ 6:30/km</span></span></div>
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km resfriamento</span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">QUI</div><div class="day-type-tag">ATIVO</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">Caminhada ativa 5km</span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">SEX</div><div class="day-type-tag">CORRIDA</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km aquecimento</span></div>
+        <div class="s-item"><span class="s-tag tag-z1">Z1</span><span class="s-text">6km leve <span class="s-pace">@ 6:30/km</span> · tranquilo e prazeroso</span></div>
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km resfriamento</span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">SÁB</div><div class="day-type-tag">FORÇA</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-force">FORÇA</span><span class="s-text">Sessão leve: apenas pliometria + core · 30min + Caminhada 5km</span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">DOM</div><div class="day-type-tag">DESCANSO</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-rest">REST</span><span class="s-text">Descanso completo</span></div>
+      </div>
+    </div>
+
+    <div class="week-summary">
+      CORRIDA: <span>~17km</span> · Volume: <span>↓30% vs S6</span> · Intensidade: <span>mantida</span>
+    </div>
+  </div>
+
+  <!-- WEEK 8 -->
+  <div class="week-block">
+    <div class="week-header">
+      <span class="week-title">SEMANA 8 — Tapering + Teste Final <span style="margin-left:8px" class="test-badge">🏁 TESTE 5KM</span></span>
+      <span class="week-vol">~14km corrida + Prova de 5km</span>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">SEG</div><div class="day-type-tag">CORRIDA</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km aquecimento</span></div>
+        <div class="s-item"><span class="s-tag tag-z1">Z1</span><span class="s-text">5km leve <span class="s-pace">@ 6:30/km</span></span></div>
+        <div class="s-item"><span class="s-tag tag-sprint">STRIDES</span><span class="s-text">4 × 100m <span class="s-pace">@ 3:35/km</span> — ativação neuromuscular</span></div>
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km resfriamento</span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">TER</div><div class="day-type-tag">ATIVO</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">Caminhada ativa 5km + mobilidade articular 15min</span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">QUA</div><div class="day-type-tag">ATIVAÇÃO</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km aquecimento</span></div>
+        <div class="s-item"><span class="s-tag tag-z1">Z1</span><span class="s-text">1km leve <span class="s-pace">@ 6:30/km</span></span></div>
+        <div class="s-item"><span class="s-tag tag-z3">HIIT</span><span class="s-text">3 × 400m <span class="s-pace">@ 4:15/km</span> — rec: 2min · apenas para manter o sistema ativado</span></div>
+        <div class="s-item"><span class="s-tag tag-z1">Z1</span><span class="s-text">1km desaquecimento</span></div>
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km resfriamento</span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">QUI</div><div class="day-type-tag">DESCANSO</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-rest">REST</span><span class="s-text">Descanso completo · caminhada espontânea leve se desejar · sono de qualidade</span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">SEX</div><div class="day-type-tag">PRÉ-PROVA</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">Caminhada leve 20–30min · mobilidade · descanso mental</span></div>
+      </div>
+    </div>
+
+    <div class="day-row" style="border-left:3px solid var(--z3)">
+      <div class="day-label"><div class="day-name">SÁB</div><div class="day-type-tag" style="color:var(--z3)">🏁 TESTE</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km aquecimento — vagaroso, apenas para aquecer as articulações</span></div>
+        <div class="s-item"><span class="s-tag tag-z1">Z1</span><span class="s-text">1km aquecimento corrida <span class="s-pace">@ 6:30/km</span></span></div>
+        <div class="s-item"><span class="s-tag tag-sprint">STRIDES</span><span class="s-text">3 × 80m progressivos — ativação final antes da largada</span></div>
+        <div class="s-item"><span class="s-tag tag-z3">🏁 PROVA</span><span class="s-text"><strong>TESTE DE 5KM</strong> — estratégia: início 3–4% mais rápido que pace alvo, manutenção km 1–4, kick final km 5</span></div>
+        <div class="s-item"><span class="s-tag tag-walk">WALK</span><span class="s-text">1km resfriamento — caminhe, não pare de repente</span></div>
+      </div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">DOM</div><div class="day-type-tag">DESCANSO</div></div>
+      <div class="day-content">
+        <div class="s-item"><span class="s-tag tag-rest">REST</span><span class="s-text">Descanso completo · celebre o resultado</span></div>
+      </div>
+    </div>
+
+    <div class="week-summary">
+      CORRIDA: <span>~14km + prova</span> · Foco: <span>frescor e ativação</span> · Objetivo: <span>NOVO RECORDE PESSOAL</span>
+    </div>
+  </div>
+
+  <!-- STRENGTH PHASE 3 -->
+  <!--
+  <div class="strength-section">
+    <div class="strength-header">
+      FORÇA — FASE 3: POTÊNCIA + MANUTENÇÃO <span>SEMANAS 6–8 · 2×/semana · 45 min</span>
+    </div>
+    <div class="strength-body">
+      <div class="strength-group">
+        <h4>Bloco A — Força Máxima</h4>
+        <ul>
+          <li><span class="ex-name">Agachamento livre</span><span class="ex-load">3×5 @ 80% 1RM</span></li>
+          <li><span class="ex-name">RDL pesado</span><span class="ex-load">3×6</span></li>
+          <li><span class="ex-name">Calf raise isométrico unilateral</span><span class="ex-load">3×45s @ 70%</span></li>
+        </ul>
+      </div>
+      <div class="strength-group">
+        <h4>Bloco B — Potência</h4>
+        <ul>
+          <li><span class="ex-name">Saltos verticais máximos</span><span class="ex-load">3×6 reps</span></li>
+          <li><span class="ex-name">Bounding acelerado</span><span class="ex-load">3×25m</span></li>
+          <li><span class="ex-name">Isometria meia-agachamento</span><span class="ex-load">3×45s</span></li>
+        </ul>
+      </div>
+      <div class="strength-group">
+        <h4>Bloco C — Core de Corrida</h4>
+        <ul>
+          <li><span class="ex-name">Prancha com elevação de perna</span><span class="ex-load">3×8/lado</span></li>
+          <li><span class="ex-name">Rotação de tronco com resistência</span><span class="ex-load">3×12/lado</span></li>
+          <li><span class="ex-name">Dead bug avançado</span><span class="ex-load">3×8/lado</span></li>
+        </ul>
+      </div>
+      <div class="strength-group">
+        <h4>Semana 8 — Apenas</h4>
+        <ul>
+          <li><span class="ex-name">Pliometria leve (2 séries)</span><span class="ex-load">Volume ↓50%</span></li>
+          <li><span class="ex-name">Core básico</span><span class="ex-load">2 séries</span></li>
+          <li><span class="ex-name">Sem alta carga na semana de prova</span><span class="ex-load">—</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  -->
+
+  <!-- STRATEGY NOTE -->
+  <div class="note-box green" style="margin-top:32px">
+    <div class="note-label">Estratégia para o Teste de 5km — Semana 8</div>
+    <p>
+      <strong>Km 0–1:</strong> Saia 3–4% mais rápido que seu pace alvo. Para quem almeja 4:45/km, inicie em ~4:34/km. Controle a euforia da largada.<br>
+      <strong>Km 1–4:</strong> Mantenha ritmo constante próximo ao pace alvo. Respire de forma controlada. Use o RPE como guia — deve estar entre 8/10.<br>
+      <strong>Km 4–5:</strong> Se ainda houver reserva, inicie o kick aos 4,2km. A reserva anaeróbia foi preservada pela estratégia conservadora nos km iniciais.<br>
+      <strong>Final:</strong> Últimos 200m em esforço máximo.
+    </p>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>PROGRAMA DESENVOLVIDO COM BASE EM: Llanos-Lagos et al. 2024 (Sports Medicine) · Eihara et al. 2024 (EJSC) · Oliveira et al. 2024 (Sports Medicine) · Paavolainen et al. 1999 (JAP) · Van Hooren et al. 2024 (Sports Medicine) · BMC Sports Science 2025.</p>
+     <p>Prof. Danilo Pinho 2026.</p>
+
+</div>
+</body>
+</html>
